@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with versions numbered
+`<major>.<minor>` and a two-digit minor (v1.00, v1.01 ... v1.10) to match the release folder names.
+
+## [Unreleased]
+
+## [1.00] - 2026-12-03
+First release.
+
+### Added
+- UK stations: the most popular stations in the UK from radio-browser.info, BBC ones included, with quick picks (BBC, Pop, Rock, Dance, News and talk, Classical, Jazz and soul, Oldies, Country and folk, Local) and Refresh; kept for a day.
+- Search the world: find stations by name, kind of music and country.
+- Plays MP3, AAC and HLS (BBC) streams through Windows' own media player, with nothing else to install; tries again by itself if a station drops out, and says so when a station won't play.
+- What's on now: the song from the station's stream, and for BBC stations the programme and song from the BBC.
+- Songs heard: the songs you've heard with the time and station, Copy, Find on YouTube and Clear list.
+- Favourites with stars, Up, Down, Rename and Remove; Add your own station by its address (stream, .pls, .m3u or .m3u8); Import and Export (.m3u8).
+- Recently played (the last 50 stations).
+- Sleep timer (15 minutes to 2 hours) that fades out.
+- Windows media keys and volume pop-up show the station and song.
+- Station logos, Find in this list with Clear, play the last station when the app opens, and keys (Space, M, + and -, Ctrl+F).
+- Remembers the window's size and place; light and dark looks (or follow Windows), Help and an About box.

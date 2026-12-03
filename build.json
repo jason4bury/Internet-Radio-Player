@@ -1,0 +1,21 @@
+{
+  "AppName": "Internet Radio Player",
+  "EntryScript": "src\\Internet-Radio-Player.ps1",
+  "Icon": "assets\\Internet-Radio-Player.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for listening to internet radio stations",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Internet-Radio-Player.ps1": "src\\Internet-Radio-Player.ps1",
+      "New-InternetRadioPlayerShortcut.ps1": "src\\New-InternetRadioPlayerShortcut.ps1",
+      "Internet Radio Player.cmd": "release\\Internet Radio Player.cmd",
+      "assets\\Internet-Radio-Player.ico": "assets\\Internet-Radio-Player.ico",
+      "assets\\Internet-Radio-Player.png": "assets\\Internet-Radio-Player.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-InternetRadioPlayerShortcut.ps1"
+  }
+}
