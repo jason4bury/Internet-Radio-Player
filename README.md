@@ -12,7 +12,7 @@ Listen to thousands of free internet radio stations, from the BBC to the other s
 
 Internet Radio Player is a PowerShell/WPF tool for listening to radio stations over the internet: the BBC and the rest of the UK a click away, and tens of thousands more from all over the world. It plays them through Windows' own media player, so there's nothing else to install.
 
-- **UK stations**: the most popular stations in the UK, BBC ones included, with quick picks for **BBC**, **Pop**, **Rock**, **Dance**, **News and talk**, **Classical**, **Jazz and soul**, **Oldies**, **Country and folk** and **Local**. The list is kept for a day, so it's there at once.
+- **UK stations**: the most popular stations in the UK, BBC ones included, with quick picks for **BBC**, **Pop**, **Rock**, **Dance**, **News and talk**, **Classical**, **Jazz and soul**, **Oldies**, **60s** to **00s**, **Country and folk** and **Local**. The list is kept for a day, so it's there at once.
 - **Search the world**: find stations anywhere by name, kind of music (jazz, 80s, classical ...) and country.
 - **Free station list**: stations come from [radio-browser.info](https://www.radio-browser.info), a free list kept up to date by its users. No account, key or subscription.
 - **What's on now**: the song name the station sends with its stream, and for BBC stations the programme and the song from the BBC's own Sounds data.

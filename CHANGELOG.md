@@ -10,7 +10,7 @@ All notable changes to this project are documented here. The format follows
 First release.
 
 ### Added
-- UK stations: the most popular stations in the UK from radio-browser.info, BBC ones included, with quick picks (BBC, Pop, Rock, Dance, News and talk, Classical, Jazz and soul, Oldies, Country and folk, Local) and Refresh; kept for a day.
+- UK stations: the most popular stations in the UK from radio-browser.info, BBC ones included, with quick picks (BBC, Pop, Rock, Dance, News and talk, Classical, Jazz and soul, Oldies, 60s, 70s, 80s, 90s, 00s, Country and folk, Local) and Refresh; kept for a day.
 - Search the world: find stations by name, kind of music and country.
 - Plays MP3, AAC and HLS (BBC) streams through Windows' own media player, with nothing else to install; tries again by itself if a station drops out, and says so when a station won't play.
 - What's on now: the song from the station's stream, and for BBC stations the programme and song from the BBC.

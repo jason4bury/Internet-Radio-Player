@@ -576,7 +576,7 @@ WHAT IT DOES
 Internet Radio Player plays radio stations over the internet: the BBC and the other UK stations, and tens of thousands more from all over the world. The stations come from radio-browser.info, a free list of stations kept up to date by its users. It plays them through Windows' own media player, so there's nothing else to install.
 
 FINDING A STATION
-UK stations shows the most popular stations in the UK, BBC ones included. The quick picks above the list (BBC, Pop, Rock, Dance, News and talk ...) show just that kind of station. Refresh gets the list again; it's kept for a day so it's there at once when the app opens.
+UK stations shows the most popular stations in the UK, BBC ones included. The quick picks above the list (BBC, Pop, Rock, Dance, News and talk ..., and the decades from 60s to 00s) show just that kind of station. Refresh gets the list again; it's kept for a day so it's there at once when the app opens.
 Search the world finds stations anywhere: type part of a name, a kind of music (such as jazz or 80s), pick a country, or any mix of the three, then press Search (or Enter). Clear empties a box.
 The Find box above the list shows only the stations in that list with all the words you type (name, kind of music, country or language); Clear empties it.
 Hover over a station for more about it. Station's website opens its own web page.
@@ -1011,6 +1011,15 @@ public static class Directory {
         if (string.IsNullOrEmpty(pick) || pick == "All") return true;
         string name = (s.Name ?? "").ToLowerInvariant();
         if (pick == "BBC") return Regex.IsMatch(name, @"\bbbc\b");
+        var dm = Regex.Match(pick, @"^(\d0)s$");
+        if (dm.Success) {
+            // 80s: "80s", "80's", "1980s" or "eighties" in the name or the tags
+            string d = dm.Groups[1].Value;
+            string word = d == "60" ? "sixties" : d == "70" ? "seventies" : d == "80" ? "eighties" : d == "90" ? "nineties" : "noughties";
+            string full = d == "00" ? "2000" : "19" + d;
+            string hay = name + " " + (s.Tags ?? "").ToLowerInvariant();
+            return Regex.IsMatch(hay, @"(?<!\d)(" + d + "|" + full + @")'?s\b") || hay.Contains(word);
+        }
         string[] words;
         if (!Picks.TryGetValue(pick, out words)) return true;
         string tags = "," + (s.Tags ?? "").ToLowerInvariant() + ",";
@@ -1585,7 +1594,7 @@ $script:Countries = $null
 $script:Tab = 'UK'
 $script:UKJob = $null; $script:FindJob = $null; $script:CountryJob = $null
 $script:UKNote = ''; $script:FoundNote = 'Type a name or a kind of music, or pick a country, then press Search.'
-$script:Picks = @('All', 'BBC', 'Pop', 'Rock', 'Dance', 'News and talk', 'Classical', 'Jazz and soul', 'Oldies', 'Country and folk', 'Local')
+$script:Picks = @('All', 'BBC', 'Pop', 'Rock', 'Dance', 'News and talk', 'Classical', 'Jazz and soul', 'Oldies', '60s', '70s', '80s', '90s', '00s', 'Country and folk', 'Local')
 
 function Read-Lists {
     try { foreach ($s in [IrCore.Store]::Load($script:FavPath)) { $s.Fav = $true; $script:Favs.Add($s) } }
