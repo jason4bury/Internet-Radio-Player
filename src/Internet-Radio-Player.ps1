@@ -32,7 +32,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Internet Radio Player v<version>".
 $script:AppName     = 'Internet Radio Player'
-$script:AppVersion  = '1.00'
+$script:AppVersion  = '1.01'
 $script:Description = 'PowerShell/WPF tool for listening to internet radio stations'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Internet-Radio-Player'
@@ -593,7 +593,7 @@ Songs heard lists the songs you've heard, newest first, with the time and the st
 
 FAVOURITES
 Click the star beside any station to keep it in Favourites (click again to take it off). In Favourites, Up and Down change the order, Rename gives a station a name you like better, and Remove takes it off.
-Add your own... adds a station by its web address (a stream address, or a .pls, .m3u or .m3u8 link), for stations that aren't in the list.
+Add your own... adds a station by its web address (a stream address, or a .pls, .m3u or .m3u8 link), for stations that aren't in the list. Type its address and a name, then press Add to favourites.
 Import... adds the stations in a .m3u, .m3u8 or .pls file; Export... saves your favourites as an .m3u8 file that other players (such as VLC) can open.
 
 RECENTLY PLAYED

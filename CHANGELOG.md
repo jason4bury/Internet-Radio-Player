@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.01] - 2026-12-25
+
+### Changed
+- **Help** now names every button: Add to favourites, in the Add your own station window.
+
 ## [1.00] - 2026-12-03
 First release.
 
