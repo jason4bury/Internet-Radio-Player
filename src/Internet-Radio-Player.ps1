@@ -32,7 +32,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Internet Radio Player v<version>".
 $script:AppName     = 'Internet Radio Player'
-$script:AppVersion  = '1.01'
+$script:AppVersion  = '1.02'
 $script:Description = 'PowerShell/WPF tool for listening to internet radio stations'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Internet-Radio-Player'
@@ -161,7 +161,7 @@ function Test-DarkLook {
         'Dark' { return $true }
         'System' {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }  # no Windows look setting saved: use the light look
         }
         default { return $false }
     }
@@ -800,7 +800,7 @@ public class Station : INotifyPropertyChanged {
 
     public static string CountryName(string code, string fallback) {
         if (!string.IsNullOrEmpty(code) && code.Length == 2) {
-            try { return new RegionInfo(code).EnglishName; } catch { }
+            try { return new RegionInfo(code).EnglishName; } catch { /* not a country code Windows knows: use the fallback */ }
         }
         string f = (fallback ?? "").Trim();
         if (f.StartsWith("The ", StringComparison.OrdinalIgnoreCase)) f = f.Substring(4);
@@ -883,7 +883,7 @@ public static class Net {
 
     // Fire and forget (the station list's click count, which it asks players to send)
     public static void Ping(string url) {
-        Task.Run(() => { try { Get(url, 8000); } catch { } });
+        Task.Run(() => { try { Get(url, 8000); } catch { /* only a click count: nothing to do if it fails */ } });
     }
 
     // The station list (radio-browser.info) runs on several servers: use whichever answers.
@@ -896,7 +896,7 @@ public static class Net {
         if (!string.IsNullOrEmpty(ApiOverride)) { list.Add(ApiOverride.TrimEnd('/')); return list; }
         if (!string.IsNullOrEmpty(ApiBase)) list.Add(ApiBase);
         var names = new List<string>();
-        try { names = Directory.Servers(Get("https://all.api.radio-browser.info/json/servers", 6000)); } catch { }
+        try { names = Directory.Servers(Get("https://all.api.radio-browser.info/json/servers", 6000)); } catch { /* server list unreachable: use the known servers */ }
         var rnd = new Random();
         foreach (var n in names.OrderBy(x => rnd.Next())) { string b = "https://" + n; if (!list.Contains(b)) list.Add(b); }
         foreach (var n in Fallbacks) { string b = "https://" + n; if (!list.Contains(b)) list.Add(b); }
@@ -1182,7 +1182,7 @@ public static class Logos {
                 if (queue.Count == 0) { workers--; return; }
                 s = queue.Dequeue();
             }
-            try { s.Logo = Get(s.Favicon); } catch { }
+            try { s.Logo = Get(s.Favicon); } catch { /* no logo for this station */ }
         }
     }
 
@@ -1287,7 +1287,7 @@ public class Watcher {
             var prog = Walk(b, "data", "0", "programme", "titles");
             string a = Str(Walk(prog, "primary")), c = Str(Walk(prog, "secondary"));
             show = a.Length > 0 && c.Length > 0 && !c.Equals(a, StringComparison.OrdinalIgnoreCase) ? a + ": " + c : (a.Length > 0 ? a : c);
-        } catch { }
+        } catch { /* no programme details: show none */ }
         try {
             var s = Js().DeserializeObject(Net.Get(BbcBase + "/v2/services/" + Bbc + "/segments/latest?experience=domestic&offset=0&limit=1", 10000));
             var item = Walk(s, "data", "0");
@@ -1296,7 +1296,7 @@ public class Watcher {
                 string artist = Str(Walk(item, "titles", "primary")), title = Str(Walk(item, "titles", "secondary"));
                 song = artist.Length > 0 && title.Length > 0 ? artist + " - " + title : artist + title;
             }
-        } catch { }
+        } catch { /* no song details: show none */ }
         Set(song, show, null);
     }
 
