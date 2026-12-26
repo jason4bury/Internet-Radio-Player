@@ -168,11 +168,11 @@ function Test-DarkLook {
 }
 $script:Dark = Test-DarkLook
 $script:Palette = if ($script:Dark) {
-    @{ Page = '#13150D'; Card = '#1B1E13'; Line = '#33382A'; Ink = '#EEF0E4'; Soft = '#A3A890'; Accent = '#A9BD6A'; AccentInk = '#13150D'
+    @{ Page = '#13150D'; Card = '#1B1E13'; Line = '#33382A'; ScrollThumb = '#33382A'; Ink = '#EEF0E4'; Soft = '#A3A890'; Accent = '#A9BD6A'; AccentInk = '#13150D'
        Field = '#10120B'; Hover = '#25291B'; Select = '#363E25'; Good = '#4CC38A'; Warn = '#E8A93E'; Bad = '#FF7A7A'; Band = '#171A10'
        Gold = '#FFB300'; Dial = '#0D0F08'; DialLine = '#2C3122'; DialInk = '#F6F1DE'; DialSoft = '#A9AC90'; Glow = '#FFB300' }
 } else {
-    @{ Page = '#F6F5EF'; Card = '#FFFFFF'; Line = '#DEDCCD'; Ink = '#1F2214'; Soft = '#5E6248'; Accent = '#556B2F'; AccentInk = '#FFFFFF'
+    @{ Page = '#F6F5EF'; Card = '#FFFFFF'; Line = '#DEDCCD'; ScrollThumb = '#8B8D77'; Ink = '#1F2214'; Soft = '#5E6248'; Accent = '#556B2F'; AccentInk = '#FFFFFF'
        Field = '#FFFFFF'; Hover = '#EFEEE4'; Select = '#E2E4CF'; Good = '#1E8A57'; Warn = '#9A5B00'; Bad = '#B3261E'; Band = '#EFEDE2'
        Gold = '#B07A00'; Dial = '#2A3119'; DialLine = '#2A3119'; DialInk = '#F6F1DE'; DialSoft = '#BDC0A2'; Glow = '#FFB300' }
 }
@@ -246,7 +246,7 @@ $script:Styles = @'
     </Style>
     <Style x:Key="BuThumb" TargetType="Thumb">
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb">
-        <Border x:Name="T" CornerRadius="4" Background="{Line}"/>
+        <Border x:Name="T" CornerRadius="4" Background="{ScrollThumb}"/>
         <ControlTemplate.Triggers>
           <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="T" Property="Background" Value="{Soft}"/></Trigger>
           <Trigger Property="IsDragging" Value="True"><Setter TargetName="T" Property="Background" Value="{Accent}"/></Trigger>
