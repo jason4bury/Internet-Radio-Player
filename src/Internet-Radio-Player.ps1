@@ -32,7 +32,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Internet Radio Player v<version>".
 $script:AppName     = 'Internet Radio Player'
-$script:AppVersion  = '1.02'
+$script:AppVersion  = '1.03'
 $script:Description = 'PowerShell/WPF tool for listening to internet radio stations'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Internet-Radio-Player'
@@ -572,69 +572,133 @@ function Show-About {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
+=== Getting started
+## What it does
 Internet Radio Player plays radio stations over the internet: the BBC and the other UK stations, and tens of thousands more from all over the world. The stations come from radio-browser.info, a free list of stations kept up to date by its users. It plays them through Windows' own media player, so there's nothing else to install.
+## Finding a station
+- UK stations shows the most popular stations in the UK, BBC ones included. The quick picks above the list (BBC, Pop, Rock, Dance, News and talk ..., and the decades from 60s to 00s) show just that kind of station.
+- Refresh gets the list again; it's kept for a day so it's there at once when the app opens.
+- Search the world finds stations anywhere: type part of a name, a kind of music (such as jazz or 80s), pick a country, or any mix of the three, then press Search (or Enter). Clear empties a box.
+- The Find box above the list shows only the stations in that list with all the words you type (name, kind of music, country or language); Clear empties it.
+- Hover over a station for more about it. Station's website opens its own web page.
 
-FINDING A STATION
-UK stations shows the most popular stations in the UK, BBC ones included. The quick picks above the list (BBC, Pop, Rock, Dance, News and talk ..., and the decades from 60s to 00s) show just that kind of station. Refresh gets the list again; it's kept for a day so it's there at once when the app opens.
-Search the world finds stations anywhere: type part of a name, a kind of music (such as jazz or 80s), pick a country, or any mix of the three, then press Search (or Enter). Clear empties a box.
-The Find box above the list shows only the stations in that list with all the words you type (name, kind of music, country or language); Clear empties it.
-Hover over a station for more about it. Station's website opens its own web page.
-
-PLAYING
-Double-click a station (or pick it and press Play) to start it. Play and Stop start and stop the radio; the slider sets how loud it is and the speaker button turns the sound off and on. The keyboard's media keys work too, and Windows' volume pop-up shows what's playing.
-If a station stops by itself (a dropped connection), it tries again on its own a few times.
+=== Playing
+## Playing a station
+- Double-click a station (or pick it and press Play) to start it. Play and Stop start and stop the radio.
+- The slider sets how loud it is and the speaker button turns the sound off and on.
+- The keyboard's media keys work too, and Windows' volume pop-up shows what's playing.
+- If a station stops by itself (a dropped connection), it tries again on its own a few times.
 Some stations don't work any more, or only work in their own country. If one won't play, try another: there's usually more than one copy of a popular station.
-Keys: Space plays and stops, M turns the sound off and on, + and - change the volume, Ctrl+F goes to the Find box.
-
-WHAT'S ON
+## Keys
+- Space plays and stops.
+- M turns the sound off and on.
+- + and - change the volume.
+- Ctrl+F goes to the Find box.
+## What's on
 Many stations send the name of the song they're playing: it shows under the station's name. For BBC stations the programme and the song come from the BBC's own Sounds service.
-Songs heard lists the songs you've heard, newest first, with the time and the station. Copy puts the picked song's name on the clipboard, Find on YouTube looks it up, and Clear list empties the list.
-
-FAVOURITES
-Click the star beside any station to keep it in Favourites (click again to take it off). In Favourites, Up and Down change the order, Rename gives a station a name you like better, and Remove takes it off.
-Add your own... adds a station by its web address (a stream address, or a .pls, .m3u or .m3u8 link), for stations that aren't in the list. Type its address and a name, then press Add to favourites.
-Import... adds the stations in a .m3u, .m3u8 or .pls file; Export... saves your favourites as an .m3u8 file that other players (such as VLC) can open.
-
-RECENTLY PLAYED
-Recently played lists the last 50 stations you played. Clear list empties it.
-
-SLEEP TIMER
+## Songs heard
+Songs heard lists the songs you've heard, newest first, with the time and the station.
+- Copy puts the picked song's name on the clipboard.
+- Find on YouTube looks it up.
+- Clear list empties the list.
+## Sleep timer
 Sleep picks when the radio should stop by itself: in 15 minutes up to 2 hours. The sound fades out over the last 20 seconds. Pick Off to cancel it.
 
-WHEN THE APP OPENS
+=== Favourites
+## Your favourites
+- Click the star beside any station to keep it in Favourites (click again to take it off).
+- In Favourites, Up and Down change the order, Rename gives a station a name you like better, and Remove takes it off.
+## Adding your own
+- Add your own... adds a station by its web address (a stream address, or a .pls, .m3u or .m3u8 link), for stations that aren't in the list. Type its address and a name, then press Add to favourites.
+- Import... adds the stations in a .m3u, .m3u8 or .pls file.
+- Export... saves your favourites as an .m3u8 file that other players (such as VLC) can open.
+## Recently played
+Recently played lists the last 50 stations you played. Clear list empties it.
+
+=== More
+## When the app opens
 Tick "Play the last station when the app opens" and it starts the station you played last as soon as it opens.
-
-LOOK
+## Look
 The Look button switches between Light, Dark and the same as Windows, from the next start.
-
-WHAT'S SENT OVER THE INTERNET
-The station list comes from radio-browser.info. When you play a station from the list, the app tells radio-browser.info which station (that's how it knows which stations are popular); nothing about you is sent. The stations' logos and streams come from the stations themselves, and BBC programme and song names from the BBC. Your favourites, the songs you've heard and the settings stay on this PC.
+## What's sent over the internet
+The station list comes from radio-browser.info. When you play a station from the list, the app tells radio-browser.info which station (that's how it knows which stations are popular); nothing about you is sent.
+The stations' logos and streams come from the stations themselves, and BBC programme and song names from the BBC. Your favourites, the songs you've heard and the settings stay on this PC.
 '@
 
 function Show-Help {
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as More. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="700" Height="640" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13.5" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="HelpText" TextWrapping="Wrap" LineHeight="21" Margin="0,0,10,0"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
 '@.Replace('STYLES', $script:Styles)
-    $w = New-XamlWindow $x $script:Window
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $tb = $w.FindName('HelpText')
+    $pages = [ordered]@{}
+    $name = ''
     foreach ($line in ($script:HelpText -split "`r?`n")) {
-        if ($tb.Inlines.Count) { $tb.Inlines.Add((New-Object Windows.Documents.LineBreak)) }
-        $run = New-Object Windows.Documents.Run $line
-        if ($line -cmatch '^[A-Z][A-Z ?''-]+$') { $run.FontWeight = 'SemiBold'; $run.Foreground = Get-Brush 'Accent' }
-        $tb.Inlines.Add($run)
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
     }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
+            $tb = New-Object Windows.Controls.TextBlock
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
+            [void]$hostPanel.Children.Add($tb)
+        }
+        $st.Scroll.ScrollToTop()
+    }
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
+    }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }
